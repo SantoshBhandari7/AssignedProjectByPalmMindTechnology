@@ -10,7 +10,7 @@ const messageSchema = new mongoose_1.default.Schema({
         ref: "user",
         required: true,
     },
-    content: {
+    message: {
         type: String,
         required: true,
     },

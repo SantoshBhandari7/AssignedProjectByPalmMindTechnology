@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importDefault(require("mongoose"));
+const enum_types_1 = require("../@types/enum.types");
 const userSchema = new mongoose_1.default.Schema({
     name: {
         type: String,
@@ -19,7 +20,9 @@ const userSchema = new mongoose_1.default.Schema({
         required: [true, "password is required"],
     },
     role: {
-        enum: ["ADMIN", "USER"],
+        type: String,
+        // enum: ["ADMIN", "USER"],
+        enum: Object.values(enum_types_1.Role),
         default: "USER",
     },
 }, { timestamps: true });
